@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipecat-talksign"
+dynamic = ["version"]
+description = "Talksign sign language avatar for Pipecat: an Echo 2.0 avatar signs your bot's replies."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Talksign" }]
+keywords = ["pipecat", "talksign", "sign language", "asl", "avatar", "accessibility", "voice agent"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = ["pipecat-ai>=1.17,<2", "talksign[video]>=0.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://talksign.co"
+Documentation = "https://developer.talksign.co/docs"
+
+[tool.hatch.version]
+path = "src/pipecat_talksign/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipecat_talksign"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
