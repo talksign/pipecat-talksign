@@ -30,7 +30,10 @@ dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.6"]
 
 [project.urls]
 Homepage = "https://talksign.co"
-Documentation = "https://developer.talksign.co/docs"
+Documentation = "https://github.com/talksign/pipecat-talksign#readme"
+Repository = "https://github.com/talksign/pipecat-talksign"
+Issues = "https://github.com/talksign/pipecat-talksign/issues"
+Changelog = "https://github.com/talksign/pipecat-talksign/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "src/pipecat_talksign/_version.py"
