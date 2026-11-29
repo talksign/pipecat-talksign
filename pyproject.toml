@@ -23,7 +23,7 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Topic :: Multimedia :: Video",
 ]
-dependencies = ["pipecat-ai>=1.17,<2", "talksign[video]>=0.2.0"]
+dependencies = ["pipecat-ai>=1.17,<2", "talksign[video]>=0.2.1"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.6"]

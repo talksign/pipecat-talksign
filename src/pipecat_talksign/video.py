@@ -133,6 +133,7 @@ class TalksignVideoService(AIService):
             fps=self._fps,
             **self._source_options,
         )
+        self._source.start()  # idle lookup + download now, so the avatar shows within ~0.3 s
         self._video_task = self.create_task(self._video_loop(), "talksign_video")
 
     async def stop(self, frame: EndFrame) -> None:

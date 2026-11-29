@@ -92,9 +92,16 @@ class FakeTalksign:
         self.auth: list[str | None] = []
         self.delay = delay
         router.post(BASE + "/v1/speech-to-sign/realtime").mock(side_effect=self._realtime)
+        self.avatar_gets = 0
+        router.get(url__startswith=BASE + "/v1/avatars/").mock(side_effect=self._avatar)
         router.get(url__startswith=CDN).mock(
             side_effect=lambda req: httpx.Response(200, content=clips[req.url.path.strip("/").removesuffix(".mp4")])
         )
+
+    async def _avatar(self, req: httpx.Request) -> httpx.Response:
+        self.avatar_gets += 1
+        await asyncio.sleep(0.05)  # free idle-loop lookup at session start
+        return httpx.Response(200, json={"success": True, "data": {"idle": {"url": f"{CDN}/idle.mp4?sig=1"}}})
 
     async def _realtime(self, req: httpx.Request) -> httpx.Response:
         body = json.loads(req.content)

@@ -148,3 +148,12 @@ def test_bad_text_source():
 
     with pytest.raises(ValueError):
         TalksignVideoService(api_key=KEY, text_source="audio")  # type: ignore[arg-type]
+
+
+async def test_avatar_visible_almost_at_once_before_any_reply(fake_api):
+    """The idle lookup + download start with the pipeline: the avatar shows within ~0.3 s, no reply needed."""
+    service = make_service()
+    down, _ = await run_test(service, frames_to_send=[SleepFrame(sleep=0.8)])
+    cs = [color_of(f) for f in images(down)]
+    assert fake_api.avatar_gets == 1 and fake_api.texts == []
+    assert "black" in cs and cs.index("black") <= 9, cs[:12]  # <= 0.3 s of plain background at 30 FPS
