@@ -9,7 +9,7 @@ description = "Talksign sign language avatar for Pipecat: an Echo 2.0 avatar sig
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "Talksign" }]
 keywords = ["pipecat", "talksign", "sign language", "asl", "avatar", "accessibility", "voice agent"]
 classifiers = [
@@ -17,7 +17,6 @@ classifiers = [
   "Intended Audience :: Developers",
   "License :: OSI Approved :: Apache Software License",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",

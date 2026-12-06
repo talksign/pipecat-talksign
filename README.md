@@ -7,7 +7,7 @@ Your bot's replies are signed in ASL by an **Echo 2.0** avatar while its voice s
 pip install pipecat-talksign   # then add TalksignVideoService() after your TTS
 ```
 
-**Maintainer:** Talksign &middot; **Tested with:** Pipecat 1.17.0 &middot; Python 3.10+
+**Maintainer:** Talksign &middot; **Tested with:** Pipecat 1.17.0 &middot; Python 3.11+
 
 ## What it does
 
